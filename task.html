@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InAmigos — Community NGO</title>
+    <link rel="stylesheet" href="task.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#">InAmigos</a>
+            <nav class="nav">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#join">Join Us</a>
+                <a href="#support">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-wrapper">
+                <div class="hero-image">
+                    <img class="hero-photo" src="hero2.jpg" alt="InAmigos NGO logo and community support">
+                </div>
+                <div class="hero-content">
+                    <div class="container hero-inner">
+                        <h1>InAmigos — Together for a Better Tomorrow</h1>
+                        <p class="lead">We are a community-driven NGO working on tree plantation, food drives for children, and community outreach programs to create lasting impact.</p>
+                        <div class="hero-cta">
+                            <a class="btn primary" href="#join">Join Us</a>
+                            <a class="btn outline" href="#support">Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container about">
+            <h2>About InAmigos</h2>
+            <p>InAmigos is a volunteer-led non-profit focused on environmental conservation, child welfare, and education. We partner with local communities to run sustainable projects that improve lives while protecting nature.</p>
+        </section>
+
+        <section id="projects" class="container projects">
+            <h2>Our Projects</h2>
+            <div class="cards">
+                <article class="card">
+                    <img class="card-img" src="tree.jpg" alt="Tree plantation">
+                    <h3>Tree Plantation</h3>
+                    <p>We organize community tree-planting drives to restore urban green spaces, improve air quality, and teach conservation to volunteers of all ages.</p>
+                    <p class="muted">Impact: Hundreds of saplings planted annually with long-term maintenance programs.</p>
+                </article>
+
+                <article class="card">
+                    <img class="card-img" src="food.jpg" alt="Food distribution">
+                    <h3>Food Drives for Children</h3>
+                    <p>Regular food distribution events and meal programs for underprivileged children, paired with nutrition awareness and support for families.</p>
+                    <p class="muted">Impact: Weekly meal packs and nutrition workshops in partner communities.</p>
+                </article>
+
+                <article class="card">
+                    <img class="card-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80" alt="Education outreach">
+                    <h3>Education & Outreach</h3>
+                    <p>Workshops, tutoring, and community awareness programs that empower children and families with knowledge and skills for a brighter future.</p>
+                    <p class="muted">Impact: After-school tutoring and skill-building sessions.</p>
+                </article>
+            </div>
+            <p class="title"> And many more....</p>
+        </section>
+
+        <section id="join" class="container join">
+            <h2>Join InAmigos</h2>
+            <p>We welcome volunteers and partners — whether you can help plant trees, pack meals, teach, or support events.</p>
+            <form class="join-form" action="mailto:contact@inamigos.org" method="post" enctype="text/plain">
+                <label>Name
+                    <input type="text" name="name" required placeholder="Your full name">
+                </label>
+                <label>Email
+                    <input type="email" name="email" required placeholder="you@example.com">
+                </label>
+                <label>I'm interested in
+                    <select name="interest" id="interestSelect">
+                        <option>Tree Plantation</option>
+                        <option>Food Drives</option>
+                        <option>Education & Outreach</option>
+                        <option>General Volunteering</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label id="otherLabel" style="display:none;">Please specify
+                    <input type="text" name="otherInterest" id="otherInterestInput" placeholder="Tell us what you're interested in">
+                </label>
+                <button class="btn primary" type="submit">Send Join Request</button>
+            </form>
+        </section>
+
+        <section id="support" class="container support">
+            <h2>Support Our Work</h2>
+            <p>Your donations help us buy saplings, food supplies, educational materials, and fund local organizers. Every contribution counts.</p>
+            <div class="support-actions">
+                <a class="btn primary" href="mailto:donate@inamigos.org?subject=Donation%20for%20InAmigos">Donate via Email</a>
+                <a class="btn outline" href="#contact">Contact Us</a>
+            </div>
+        </section>
+
+        <section id="contact" class="container contact">
+            <h2>Contact</h2>
+            <p>Questions or partnership inquiries? Email us at <a href="mailto:contact@inamigos.org">contact@inamigos.org</a>.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> InAmigos — All rights reserved.</p>
+            <p class="small">Follow us on social media to stay updated.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const interestSelect = document.getElementById('interestSelect');
+        const otherLabel = document.getElementById('otherLabel');
+        const otherInterestInput = document.getElementById('otherInterestInput');
+
+        interestSelect.addEventListener('change', function() {
+            if (this.value === 'Other') {
+                otherLabel.style.display = 'block';
+                otherInterestInput.required = true;
+            } else {
+                otherLabel.style.display = 'none';
+                otherInterestInput.required = false;
+                otherInterestInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
