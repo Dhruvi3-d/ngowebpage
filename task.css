@@ -612,5 +612,5 @@ body {
 
 .title{
     color: var(--muted);
-    margin-left: 30rem;
+       text-align: center;
 }
